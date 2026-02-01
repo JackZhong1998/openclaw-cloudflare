@@ -1,0 +1,32 @@
+{
+  "name": "openclaw-saas-console",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Agent 平台 SaaS - 用户 Console，配置飞书/Telegram 连接云端 OpenClaw",
+  "scripts": {
+    "build": "vite build",
+    "deploy": "npm run build && wrangler deploy",
+    "dev": "vite dev",
+    "start": "wrangler dev",
+    "db:create": "wrangler d1 create openclaw-console-db",
+    "db:migrate": "wrangler d1 migrations apply openclaw-console-db",
+    "db:local": "wrangler d1 migrations apply openclaw-console-db --local"
+  },
+  "dependencies": {
+    "hono": "^4.11.6",
+    "jose": "^6.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.0",
+    "wrangler": "^4.50.0"
+  }
+}

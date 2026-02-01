@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openclaw-saas-console",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-05-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "html_handling": "auto-trailing-slash",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "build": { "command": "npm run build" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "openclaw-console-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "DEV_MODE": "false"
+  },
+  "// Secrets (wrangler secret put):": "",
+  "// CF_ACCESS_TEAM_DOMAIN": "Cloudflare Access 团队域名",
+  "// CF_ACCESS_AUD": "Cloudflare Access 应用 AUD",
+  "// MOLTWORKER_URL": "云端 Moltworker 地址，如 https://xxx.workers.dev",
+  "// MOLTWORKER_MASTER_TOKEN": "Moltworker 的 MOLTBOT_GATEWAY_TOKEN，用于代理请求"
+}
